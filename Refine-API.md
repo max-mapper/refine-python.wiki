@@ -2,6 +2,8 @@
 
 This is a generic API reference for interacting with Refine's HTTP API.
 
+**NOTE:** The internal client-server protocol used by Refine is not maintained as a stable external API, so use at your own risk.
+
 When uploading files you will need to send the data as `multipart/form-data`, e.g.:
 
       Content-Disposition: form-data; name="project-file"; filename="operations.json"
