@@ -31,7 +31,7 @@ Returns new project ID and other metadata
 
 ## Apply operations
 
-POST /command/core/apply-operations?project=<project id>
+POST /command/core/apply-operations?project=project_id
 
       'operations' : file contents...
       
@@ -39,7 +39,7 @@ Returns JSON response
     
 ## Export rows
 
-POST /command/core/export-rows/<project id>.<format>
+POST /command/core/export-rows/project_id.format
 
       'engine' : JSON string... (e.g. '{"facets":[],"mode":"row-based"}')
       'project' : project id...
