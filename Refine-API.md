@@ -18,6 +18,10 @@ The other operations are just normal POST parameters
 
 POST /command/core/create-project-from-upload
 
+You can set project options with parameter `options` in JSON string.  For example
+
+POST /command/core/create-project-from-upload?options={"encoding":"UTF-8","separator":",","ignoreLines":-1,"headerLines":1,"skipDataLines":0,"limit":-1,"storeBlankRows":true,"guessCellValueTypes":false,"processQuotes":true,"storeBlankCellsAsNulls":true,"includeFileSources":false}
+
 multipart form-data:
 
       'project-file' : file contents...
@@ -27,18 +31,15 @@ Returns new project ID and other metadata
 
 ## Apply operations
 
-POST /command/core/apply-operations
+POST /command/core/apply-operations?project=<project id>
 
-multipart form-data:
-
-      'project' : project id...
       'operations' : file contents...
       
 Returns JSON response
     
 ## Export rows
 
-POST /command/core/export-rows
+POST /command/core/export-rows/<project id>.<format>
 
       'engine' : JSON string... (e.g. '{"facets":[],"mode":"row-based"}')
       'project' : project id...
